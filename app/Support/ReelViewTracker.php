@@ -66,9 +66,11 @@ class ReelViewTracker
         $method = $seen ? 'whereExists' : 'whereNotExists';
 
         $query->{$method}(function ($sub) use ($viewerKey) {
+            // videos.id is utf8mb4_general_ci; reel_views was created with
+            // Laravel's utf8mb4_unicode_ci. A bare '=' 500s (MySQL 1267).
             $sub->selectRaw('1')
                 ->from(self::TABLE)
-                ->whereColumn(self::TABLE.'.video_id', 'videos.id')
+                ->whereRaw(self::TABLE.'.video_id = videos.id COLLATE utf8mb4_unicode_ci')
                 ->where(self::TABLE.'.viewer_key', $viewerKey);
         });
     }

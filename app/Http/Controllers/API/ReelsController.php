@@ -366,7 +366,70 @@ class ReelsController extends Controller
             : null;
         $unseenExhausted = ! $unseenFirst || $phase === ReelViewTracker::PHASE_SEEN;
 
-        if ($unseenFirst && $phase === ReelViewTracker::PHASE_UNSEEN) {
+        if ($unseenFirst && in_array($phase, [ReelViewTracker::PHASE_UNSEEN, ReelViewTracker::PHASE_SEEN], true)) {
+            try {
+                return $this->paginateUnseenFirstReels(
+                    $query,
+                    $feed,
+                    $cursor,
+                    $viewer,
+                    $geoContext,
+                    $feedContext,
+                    $useDistanceSort,
+                    $sort,
+                    $phase
+                );
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('unseen_first reel ranking failed; serving default order', [
+                    'message' => $e->getMessage(),
+                    'phase' => $phase,
+                    'feed' => $feed,
+                ]);
+                $unseenExhausted = true;
+            }
+        }
+
+        $this->applyReelsPageCursor($query, $cursor, $feedContext, $geoContext, $useDistanceSort, $sort, true);
+        $this->applyReelsPageOrder($query, $useDistanceSort, $sort, $geoContext);
+        $rows = $query->limit($perPage + 1)->get();
+        $hasMore = $rows->count() > $perPage;
+        $items = $rows->take($perPage)->values();
+
+        return $this->finalizeReelsPage(
+            $items,
+            $hasMore,
+            $feed,
+            $cursor,
+            $viewer,
+            $geoContext,
+            $feedContext,
+            null,
+            $unseenExhausted,
+            false
+        );
+    }
+
+    /**
+     * @param  \Illuminate\Database\Eloquent\Builder<Video>  $query
+     * @param  array<string, mixed>  $cursor
+     * @param  array<string, mixed>  $geoContext
+     * @param  array<string, mixed>  $feedContext
+     * @return array{items: Collection<int, Video>, has_more: bool, next_cursor: ?string, pinned_video_id: ?string, unseen_exhausted: bool}
+     */
+    private function paginateUnseenFirstReels(
+        $query,
+        string $feed,
+        array $cursor,
+        mixed $viewer,
+        array $geoContext,
+        array $feedContext,
+        bool $useDistanceSort,
+        string $sort,
+        string $phase
+    ): array {
+        $perPage = $feedContext['per_page'];
+
+        if ($phase === ReelViewTracker::PHASE_UNSEEN) {
             $unseenQuery = clone $query;
             ReelViewTracker::applyPhaseFilter($unseenQuery, $feedContext['viewer_key'], false);
             $this->applyReelsPageCursor($unseenQuery, $cursor, $feedContext, $geoContext, $useDistanceSort, $sort, true);
@@ -422,30 +485,9 @@ class ReelsController extends Controller
             );
         }
 
-        if ($unseenFirst && $phase === ReelViewTracker::PHASE_SEEN) {
-            ReelViewTracker::applyPhaseFilter($query, $feedContext['viewer_key'], true);
-            $applyKeyset = empty($cursor['seen_reset']);
-            $this->applyReelsPageCursor($query, $cursor, $feedContext, $geoContext, $useDistanceSort, $sort, $applyKeyset);
-            $this->applyReelsPageOrder($query, $useDistanceSort, $sort, $geoContext);
-            $rows = $query->limit($perPage + 1)->get();
-            $hasMore = $rows->count() > $perPage;
-            $items = $rows->take($perPage)->values();
-
-            return $this->finalizeReelsPage(
-                $items,
-                $hasMore,
-                $feed,
-                $cursor,
-                $viewer,
-                $geoContext,
-                $feedContext,
-                ReelViewTracker::PHASE_SEEN,
-                true,
-                false
-            );
-        }
-
-        $this->applyReelsPageCursor($query, $cursor, $feedContext, $geoContext, $useDistanceSort, $sort, true);
+        ReelViewTracker::applyPhaseFilter($query, $feedContext['viewer_key'], true);
+        $applyKeyset = empty($cursor['seen_reset']);
+        $this->applyReelsPageCursor($query, $cursor, $feedContext, $geoContext, $useDistanceSort, $sort, $applyKeyset);
         $this->applyReelsPageOrder($query, $useDistanceSort, $sort, $geoContext);
         $rows = $query->limit($perPage + 1)->get();
         $hasMore = $rows->count() > $perPage;
@@ -459,18 +501,12 @@ class ReelsController extends Controller
             $viewer,
             $geoContext,
             $feedContext,
-            null,
-            $unseenExhausted,
+            ReelViewTracker::PHASE_SEEN,
+            true,
             false
         );
     }
 
-    /**
-     * @param  \Illuminate\Database\Eloquent\Builder<Video>  $query
-     * @param  array<string, mixed>  $cursor
-     * @param  array<string, mixed>  $feedContext
-     * @param  array<string, mixed>  $geoContext
-     */
     private function applyReelsPageCursor(
         $query,
         array $cursor,

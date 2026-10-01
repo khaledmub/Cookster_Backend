@@ -14,7 +14,7 @@ return new class extends Migration
 
         Schema::create('reel_views', function (Blueprint $table) {
             $table->id();
-            $table->string('video_id', 64);
+            $table->string('video_id', 64)->collation('utf8mb4_general_ci');
             $table->string('viewer_key', 160);
             $table->string('user_id', 64)->nullable();
             $table->string('device_id', 128)->nullable();
