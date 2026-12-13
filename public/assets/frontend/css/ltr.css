@@ -1,9 +1,29 @@
-#back_to_top_btn{
-	right: 30px;
+/* back-to-top uses inset-inline-start in main.css */
+
+.ck-footer ul,
+.blog_category_list {
+  padding-left: 0;
 }
-.footer_body ul {
-	padding-left: 0;
+
+.ck-legal__toc-item--sub a {
+  padding-left: 0.75rem;
 }
-.footer_nav ul li {
-	padding-right: 30px;
+
+/* Hero: logical props in main.css handle LTR */
+body[dir="ltr"] .fu-hero__content,
+body[dir="ltr"] .fu-hero__copy {
+  align-items: flex-start !important;
+  text-align: start !important;
+}
+body[dir="ltr"] .fu-hero__actions,
+body[dir="ltr"] .fu-hero__actions .storebtns {
+  justify-content: flex-start !important;
+}
+
+/* Discover: logical grid places copy at inline-start (left in LTR) */
+body[dir="ltr"] .fu-discover__copy {
+  text-align: start;
+}
+body[dir="ltr"] .fu-discover__cta {
+  justify-content: flex-start;
 }

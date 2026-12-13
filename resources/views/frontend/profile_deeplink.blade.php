@@ -12,21 +12,27 @@
     @if (!empty($user->image_url))
         <meta property="og:image" content="{{ $user->image_url }}">
     @endif
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f6f7fb; color: #222; }
-        .wrap { max-width: 680px; margin: 0 auto; padding: 24px; }
-        .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); text-align: center; }
-        .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #eee; margin: 0 auto 16px; display: block; }
-        .name { margin: 0 0 8px; font-size: 24px; }
-        .handle { color: #666; margin-bottom: 16px; }
+        :root { --ck-espresso: #3f2317; --ck-gold: #c9a227; --ck-ink: #1a120d; }
+        body { font-family: 'Manrope', sans-serif; margin: 0; background: radial-gradient(circle at 20% 0%, #4a2c1d 0%, var(--ck-ink) 60%); color: #fff; min-height: 100vh; }
+        .wrap { max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+        .brand { text-align: center; margin-bottom: 20px; font-family: 'Fraunces', serif; color: var(--ck-gold); letter-spacing: .05em; }
+        .card { background: rgba(255,255,255,.06); border: 1px solid rgba(201,162,39,.35); border-radius: 20px; padding: 28px 22px; text-align: center; backdrop-filter: blur(8px); }
+        .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #2a1810; margin: 0 auto 16px; display: block; border: 3px solid var(--ck-gold); }
+        .name { margin: 0 0 8px; font-family: 'Fraunces', serif; font-size: 1.75rem; }
+        .handle { color: rgba(255,255,255,.7); margin-bottom: 16px; }
         .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
-        .btn { display: inline-block; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; }
-        .btn-primary { background: #111827; color: #fff; }
-        .btn-secondary { background: #f3f4f6; color: #111827; }
+        .btn { display: inline-block; padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .92rem; }
+        .btn-primary { background: linear-gradient(135deg, var(--ck-gold), #e8c55a); color: var(--ck-espresso); }
+        .btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
     </style>
 </head>
 <body>
     <div class="wrap">
+        <div class="brand">Cookster</div>
         <div class="card">
             @if (!empty($user->image_url))
                 <img class="avatar" src="{{ $user->image_url }}" alt="{{ $user->name }}">

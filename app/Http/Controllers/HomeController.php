@@ -106,6 +106,12 @@ class HomeController extends Controller
 
         return view('frontend.contact_us',compact('data'));
     }
+
+    public function delete_account_page(){
+        $settings = AppHelper::get_site_settings();
+
+        return view('frontend.delete_account', compact('settings'));
+    }
     public function submit_contact_us(Request $request){
         $data=array();
         $site_settings = AppHelper::get_site_settings();

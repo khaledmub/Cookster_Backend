@@ -6,107 +6,82 @@
 
 @section('content')
 @php
-$settings=\App\Helpers\AppHelper::get_site_settings();
+$settings = \App\Helpers\AppHelper::get_site_settings();
 $pageImage = \App\Helpers\AppHelper::cmsMediaUrl('pages', $data['page']->image ?? null);
+$visual = $pageImage ?: asset('assets/frontend/images/redesign/contact.jpg');
 @endphp
-<!-- Banner -->
-    <div class="inner_banner_parent">
-        <div class="container-fluid">
-            <div class="inner_banner"@if($pageImage) style="background-image: url({{ $pageImage }});"@endif>
-                <div class="banner_overlay"></div>
-                <div class="banner_content">
-                    <div class="container">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb">
-                              <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('general.home') }}</a></li>
-                              <li class="breadcrumb-item" aria-current="page">{{$data['page']->title}}</li>
-                            </ol>
-                          </nav>
-                          
-                        <h1 class="text-center">{{$data['page']->title}}</h1>
-                    </div>
+
+<section id="contactus" class="ct-split contact_us">
+    <div class="ct-split__visual">
+        <img src="{{ $visual }}" alt="">
+        <div class="ct-split__visual-copy">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb ck-breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('general.home') }}</a></li>
+                    <li class="breadcrumb-item active">{{ $data['page']->title }}</li>
+                </ol>
+            </nav>
+<h1 data-reveal>{{ __('general.contact_hero') }}</h1>
+            <p data-reveal style="color:rgba(255,255,255,.75);max-width:28rem">{{ __('general.contact_hero_lead') }}</p>
+
+            <div class="contact_detail mt-4">
+                @if(!empty($settings->phone))
+                <a href="tel:{{ $settings->phone }}" class="ct-detail" style="color:#fff;border-color:rgba(255,255,255,.15)">
+                    <span class="call_icon"><i class="fa-light fa-phone"></i></span>
+                    <span class="call_btn_detail"><h5 class="mb-0">{{ $settings->phone }}</h5></span>
+                </a>
+                @endif
+                @if(!empty($settings->email))
+                <a href="mailto:{{ $settings->email }}" class="ct-detail" style="color:#fff;border-color:rgba(255,255,255,.15)">
+                    <span class="call_icon"><i class="fa-light fa-envelope"></i></span>
+                    <span class="call_btn_detail"><h5 class="mb-0">{{ $settings->email }}</h5></span>
+                </a>
+                @endif
+                @if(!empty($settings->address))
+                <div class="ct-detail" style="color:#fff;border-color:rgba(255,255,255,.15)">
+                    <span class="call_icon"><i class="fa-light fa-location-dot"></i></span>
+                    <span class="call_btn_detail"><h5 class="mb-0">{{ $settings->address }}</h5></span>
+                </div>
+                @endif
+            </div>
+
+            <div class="mt-4">
+<div class="ct-social f_socail_icons">
+                    @if(!empty($settings?->facebook))<a target="_blank" href="{{ $settings->facebook }}"><img src="{{ asset('assets/frontend/images/facebook.png') }}" alt=""></a>@endif
+                    @if(!empty($settings?->instagram))<a target="_blank" href="{{ $settings->instagram }}"><img src="{{ asset('assets/frontend/images/instagram.png') }}" alt=""></a>@endif
+                    @if(!empty($settings?->twitter))<a target="_blank" href="{{ $settings->twitter }}"><img src="{{ asset('assets/frontend/images/twitter.png') }}" alt=""></a>@endif
+                    @if(!empty($settings?->tiktok))<a target="_blank" href="{{ $settings->tiktok }}"><img src="{{ asset('assets/frontend/images/tiktok.png') }}" alt=""></a>@endif
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Contact Us -->
-    <div id="contactus" class="contact_us">
-        <div class="overlay"></div>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 wow fadeInLeft" data-wow-delay="0.4s">
-                    <h1>{{ __('general.text_17') }}</h1>
-                    <p>{{ __('general.text_18') }}</p>
-
-                    <div class="contact_detail">
-                        <a href="tell:{{$settings->phone}}" class="mt-5 mb-5">
-                            <div class="d-flex align-items-center mt-4 mb-4">
-                                <div class="call_icon">
-                                    <i class="fa-light fa-phone"></i>
-                                </div>
-                                <div class="call_btn_detail ms-3">
-                                    <h5>{{$settings->phone}}</h5>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="mailto:{{$settings->email}}" class="mt-5 mb-5">
-                            <div class="d-flex align-items-center mt-4 mb-4">
-                                <div class="call_icon">
-                                    <i class="fa-light fa-envelope"></i>
-                                </div>
-                                <div class="call_btn_detail ms-3">
-                                    <h5>{{$settings->email}}</h5>
-                                </div>
-                            </div>
-                        </a>
-                        <a class="mt-5 mb-5">
-                            <div class="d-flex align-items-center mt-4 mb-4">
-                                <div class="call_icon">
-                                    <i class="fa-light fa-location-dot"></i>
-                                </div>
-                                <div class="call_btn_detail ms-3">
-                                    <h5>{{$settings->address}}</h5>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+    <div class="ct-split__form contact_box">
+        <h2 class="ck-display mb-2" style="font-size:clamp(1.8rem,3vw,2.4rem);color:var(--ck-espresso)">{{ __('general.text_17') }}</h2>
+        <p class="ck-lead mb-4">{{ __('general.text_18') }}</p>
+        <form id="contactForm" class="ck-contact__form">
+            <div class="mb-3">
+                <label for="contact_name" class="form-label">{{ __('general.name') }}</label>
+                <input type="text" name="name" class="form-control" id="contact_name">
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label for="contact_email" class="form-label">{{ __('general.email') }}</label>
+                    <input type="text" name="email" class="form-control" id="contact_email">
                 </div>
-                <div class="col-sm-7 wow fadeInRight" data-wow-delay="0.5s">
-                    <div class="contact_box">
-                        <form id="contactForm">
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">{{ __('general.name') }}</label>
-                                        <input type="text" name="name" class="form-control" id="exampleFormControlInput1">
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">{{ __('general.email') }}</label>
-                                        <input type="text" name="email" class="form-control" id="exampleFormControlInput1">
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">{{ __('general.phone') }}</label>
-                                        <input type="text" name="phone" class="form-control" id="exampleFormControlInput1">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12">
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlTextarea1" class="form-label">{{ __('general.message') }}</label>
-                                        <textarea name="message" class="form-control" id="exampleFormControlTextarea1" rows="5"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-3 text-end"><button id="contact_btn_submit" type="button" class="btn-primary">{{ __('general.submit') }}</button></div>
-                        </form>
-                    </div>
+                <div class="col-sm-6">
+                    <label for="contact_phone" class="form-label">{{ __('general.phone') }}</label>
+                    <input type="text" name="phone" class="form-control" id="contact_phone">
                 </div>
             </div>
-        </div>
+            <div class="mb-3 mt-3">
+                <label for="contact_message" class="form-label">{{ __('general.message') }}</label>
+                <textarea name="message" class="form-control" id="contact_message" rows="5"></textarea>
+            </div>
+            <div class="text-end">
+                <button id="contact_btn_submit" type="button" class="ck-btn ck-btn--ember btn-primary ck-btn--magnetic">{{ __('general.submit') }}</button>
+            </div>
+        </form>
     </div>
-    
+</section>
 @endsection

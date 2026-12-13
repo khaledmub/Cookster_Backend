@@ -53,6 +53,8 @@ Route::get('/blog/{category?}', [HomeController::class, 'blog'])->name('blog');
 Route::get('/privacy_policy', [HomeController::class, 'privacy_policy'])->name('privacy_policy');
 Route::get('/terms_of_use', [HomeController::class, 'terms_of_use'])->name('terms_of_use');
 Route::get('/contact_us', [HomeController::class, 'contact_us'])->name('contact_us');
+Route::get('/delete-account', [HomeController::class, 'delete_account_page'])->name('delete_account');
+Route::get('/delete_account', [HomeController::class, 'delete_account_page']);
 Route::post('ajax/submit_contact_us', [HomeController::class, 'submit_contact_us'])->name('contact.submit_contact_us.ajax');
 
 Route::get('/migrate-sitemap', [HomeController::class, 'rebuildSitemap'])->name('admin.migrate.sitemap');

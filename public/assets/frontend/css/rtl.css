@@ -1,12 +1,53 @@
-#back_to_top_btn{
-	left: 30px;
+/* back-to-top uses inset-inline-start in main.css */
+
+body[dir="rtl"] .ck-header__list,
+body[dir="rtl"] .ck-footer ul,
+body[dir="rtl"] .blog_category_list,
+body[dir="rtl"] .mg-cats__row {
+  padding-right: 0;
 }
-.footer_body ul {
-	padding-right: 0;
+
+/* Hero: logical props in main.css handle RTL (text start / icons end) */
+body[dir="rtl"] .fu-hero__content,
+body[dir="rtl"] .fu-hero__copy {
+  align-items: flex-start !important;
+  text-align: start !important;
 }
-.footer_nav ul li {
-	padding-left: 30px;
+body[dir="rtl"] .fu-hero__actions,
+body[dir="rtl"] .fu-hero__actions .storebtns {
+  justify-content: flex-start !important;
 }
-.th_part_b .btn-primary i{
-	transform: rotate(180deg) !important;
+
+/* Discover: logical grid already places copy at inline-start (right in RTL) */
+body[dir="rtl"] .fu-discover__copy {
+  text-align: start;
+}
+body[dir="rtl"] .fu-discover__cta {
+  justify-content: flex-start;
+}
+
+body[dir="rtl"] .fu-world:nth-child(even) .fu-world__media { order: 0; }
+body[dir="rtl"] .fu-world:nth-child(odd) .fu-world__media { order: 2; }
+
+body[dir="rtl"] .blog_date,
+body[dir="rtl"] .fu-phone__ui {
+  left: auto;
+  right: 12px;
+}
+
+body[dir="rtl"] .lg-toc a,
+body[dir="rtl"] .ck-legal__toc-item--sub a,
+body[dir="rtl"] .lg-body,
+body[dir="rtl"] .ck-legal__body,
+body[dir="rtl"] .lg-hero__inner {
+  text-align: start;
+}
+body[dir="rtl"] .lg-toc a,
+body[dir="rtl"] .ck-legal__toc-item--sub a {
+  padding-inline-start: 0.75rem;
+}
+
+body[dir="rtl"] .ct-split__visual-copy,
+body[dir="rtl"] .ct-split__form {
+  text-align: right;
 }

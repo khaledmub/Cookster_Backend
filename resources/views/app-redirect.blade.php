@@ -1,10 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>body { background: #fff; }</style>
+    <title>Cookster</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: system-ui, sans-serif;
+            color: #faf6f0;
+            background: radial-gradient(circle at 50% 20%, #4a2c1d, #1a120d 70%);
+        }
+        .ck-redirect {
+            text-align: center;
+            padding: 24px;
+        }
+        .ck-redirect__mark {
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: #c9a227;
+            margin-bottom: 8px;
+        }
+        .ck-redirect__hint {
+            opacity: .75;
+            font-size: .9rem;
+        }
+    </style>
 </head>
 <body>
+    <div class="ck-redirect">
+        <p class="ck-redirect__mark">Cookster</p>
+        <p class="ck-redirect__hint">Opening the app&hellip;</p>
+    </div>
     <script>
         function init(){
             var isAndroid = "{{ $isAndroid ? 'true' : 'false' }}" === "true";
